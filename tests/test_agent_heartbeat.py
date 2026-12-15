@@ -21,6 +21,7 @@ class AgentHeartbeatTests(unittest.TestCase):
         agent = Agent(argparse.Namespace(
             max_streams=1,
             agent_id="minecraft",
+            token="test-token",
             server="localhost",
             control_port=7443,
         ))
