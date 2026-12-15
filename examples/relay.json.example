@@ -1,0 +1,25 @@
+{
+  "bind": "0.0.0.0",
+  "control_port": 7443,
+  "data_port": 7444,
+  "cert": "relay-cert.pem",
+  "key": "relay-key.pem",
+  "agents": {
+    "minecraft": {
+      "token": "REPLACE_WITH_A_UNIQUE_RANDOM_TOKEN",
+      "public_port": 25565
+    },
+    "web": {
+      "token": "REPLACE_WITH_A_DIFFERENT_RANDOM_TOKEN",
+      "public_port": 8080
+    }
+  },
+  "max_pending": 256,
+  "max_streams_per_agent": 128,
+  "pending_timeout": 20,
+  "connect_timeout": 10,
+  "idle_timeout": 0,
+  "worker_limit": 512,
+  "heartbeat_interval": 15,
+  "heartbeat_timeout": 45
+}

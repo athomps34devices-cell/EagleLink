@@ -1,0 +1,15 @@
+{
+  "server": "relay.example.com",
+  "control_port": 7443,
+  "data_port": 7444,
+  "agent_id": "minecraft",
+  "token": "COPY_THE_MATCHING_RELAY_TOKEN_HERE",
+  "ca": "relay-cert.pem",
+  "insecure": false,
+  "target_host": "127.0.0.1",
+  "target_port": 25565,
+  "max_streams": 64,
+  "connect_timeout": 10,
+  "idle_timeout": 0,
+  "reconnect_max_delay": 30
+}

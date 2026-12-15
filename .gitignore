@@ -5,5 +5,9 @@ venv/
 .env
 *.pem
 *.key
+*.token
+relay.json
+agent.json
+agent-*.json
 .coverage
 .pytest_cache/
