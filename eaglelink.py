@@ -273,6 +273,7 @@ def normalize_agent_config(config: dict[str, Any]) -> dict[str, Any]:
     cfg.setdefault("agent_id", "default")
     cfg.setdefault("target_host", "127.0.0.1")
     cfg.setdefault("insecure", False)
+    cfg.setdefault("ca", None)
     cfg.setdefault("max_streams", 64)
     cfg.setdefault("connect_timeout", 10)
     cfg.setdefault("idle_timeout", 0)
