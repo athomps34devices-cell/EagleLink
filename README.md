@@ -14,7 +14,7 @@ Version 0.2 adds multiple named agents, per-agent credentials, JSON configuratio
 - The agent connects back to the relay's TLS data port, identifies the request, and connects to its configured local TCP target.
 - The relay bridges the client and target bytes in both directions.
 
-Each configured agent has a distinct token and public port. Several agents can share one relay, but each agent ID can have only one active connection at a time.
+Each configured agent has a distinct token and public port. Several agents can share one relay, but each agent ID can have only one active connection at a time. Version 0.2 changes the control/data protocol; upgrade the relay and all agents together, because v0.1 agents cannot connect to a v0.2 relay.
 
 ## Requirements
 
