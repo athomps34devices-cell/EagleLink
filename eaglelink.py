@@ -294,8 +294,6 @@ def normalize_agent_config(config: dict[str, Any]) -> dict[str, Any]:
         raise ConfigurationError("ca must be a certificate file path or null")
     if not isinstance(cfg["insecure"], bool):
         raise ConfigurationError("insecure must be true or false")
-    if not cfg["ca"] and not cfg["insecure"]:
-        raise ConfigurationError("provide ca to verify TLS, or set insecure=true for isolated testing only")
     try:
         cfg["max_streams"] = int(cfg["max_streams"])
     except (TypeError, ValueError) as exc:
