@@ -137,13 +137,14 @@ class ConfigurationTests(unittest.TestCase):
         })
         self.assertIn("default", config["agents"])
 
-    def test_agent_config_requires_tls_verification_or_explicit_insecure(self):
-        with self.assertRaises(ConfigurationError):
-            normalize_agent_config({
-                "server": "relay.example.com",
-                "target_port": 25565,
-                "token": "t" * 40,
-            })
+    def test_agent_config_uses_system_trust_roots_when_ca_is_omitted(self):
+        config = normalize_agent_config({
+            "server": "relay.example.com",
+            "target_port": 25565,
+            "token": "t" * 40,
+        })
+        self.assertIsNone(config["ca"])
+        self.assertFalse(config["insecure"])
 
     def test_agent_config_accepts_verified_tls(self):
         config = normalize_agent_config({
