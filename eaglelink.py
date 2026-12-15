@@ -8,7 +8,6 @@ import secrets
 import socket
 import ssl
 import threading
-import time
 from typing import Optional
 
 LOG = logging.getLogger("eaglelink")
@@ -267,20 +266,10 @@ class Agent:
             if response != "OK":
                 raise ConnectionError("relay refused agent: " + response)
             LOG.info("Connected to relay %s:%d", self.args.server, self.args.control_port)
-            last_ping = time.monotonic()
-            control.settimeout(1.0)
+            # Keep the control stream blocking. A timeout in the middle of a
+            # newline-delimited message would discard its partially read bytes.
             while not self.stop.is_set():
-                if time.monotonic() - last_ping >= 15:
-                    send_line(control, "PING")
-                    control.settimeout(5.0)
-                    if recv_line(control) != "PONG":
-                        raise ConnectionError("invalid heartbeat response")
-                    control.settimeout(1.0)
-                    last_ping = time.monotonic()
-                try:
-                    line = recv_line(control)
-                except socket.timeout:
-                    continue
+                line = recv_line(control)
                 parts = line.split(" ")
                 if len(parts) == 2 and parts[0] == "OPEN" and parts[1].isdigit():
                     threading.Thread(target=self.open_stream, args=(parts[1],), daemon=True).start()
