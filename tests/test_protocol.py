@@ -1,10 +1,15 @@
+import json
 import socket
+import tempfile
 import threading
 import unittest
+from pathlib import Path
 
 from eaglelink import (
     ConfigurationError,
     bridge,
+    build_agent_config,
+    build_parser,
     normalize_agent_config,
     normalize_relay_config,
     recv_line,
@@ -150,6 +155,34 @@ class ConfigurationTests(unittest.TestCase):
         })
         self.assertEqual(config["agent_id"], "minecraft")
         self.assertFalse(config["insecure"])
+
+    def test_agent_config_allows_explicit_insecure_without_ca(self):
+        config = normalize_agent_config({
+            "server": "relay.example.com",
+            "target_port": 25565,
+            "token": "t" * 40,
+            "insecure": True,
+        })
+        self.assertIsNone(config["ca"])
+        self.assertTrue(config["insecure"])
+
+    def test_json_agent_settings_are_not_overridden_by_cli_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "agent.json"
+            path.write_text(json.dumps({
+                "server": "relay.example.com",
+                "control_port": 18443,
+                "data_port": 18444,
+                "target_host": "127.0.0.2",
+                "target_port": 25565,
+                "token": "t" * 40,
+                "ca": "relay-cert.pem",
+            }), encoding="utf-8")
+            args = build_parser().parse_args(["agent", "--config", str(path)])
+            config = build_agent_config(args)
+        self.assertEqual(config["control_port"], 18443)
+        self.assertEqual(config["data_port"], 18444)
+        self.assertEqual(config["target_host"], "127.0.0.2")
 
     def test_agent_config_rejects_same_control_and_data_port(self):
         with self.assertRaises(ConfigurationError):
