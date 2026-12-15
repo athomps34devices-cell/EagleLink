@@ -12,6 +12,9 @@ class FakeControl:
     def __exit__(self, exc_type, exc_value, traceback):
         return False
 
+    def sendall(self, payload):
+        pass
+
 
 class AgentHeartbeatTests(unittest.TestCase):
     def test_agent_answers_relay_ping_with_pong(self):
