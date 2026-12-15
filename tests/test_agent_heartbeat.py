@@ -15,7 +15,12 @@ class FakeControl:
 
 class AgentHeartbeatTests(unittest.TestCase):
     def test_agent_answers_relay_ping_with_pong(self):
-        agent = Agent(argparse.Namespace(max_streams=1))
+        agent = Agent(argparse.Namespace(
+            max_streams=1,
+            agent_id="minecraft",
+            server="localhost",
+            control_port=7443,
+        ))
         sent_messages = []
 
         def record_control_message(control, lock, message):
